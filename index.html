@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Car Rental</title>
+  <style>
+    :root{
+      --bg:#eeeeee; --card:#ffffff; --text:#000000; --muted:#3c3c3c;
+      --accent:#ff3b3b; --accent2:#ffb703; --border:#000000; --ink:#ffffff;
+      --ok:#2ecc71; --warn:#f39c12; --err:#e74c3c;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    a{color:var(--accent2);text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1180px;margin:0 auto;padding:0 16px}
+    /* Corrige todas as imagens dos cards de carros */
+#carros-grid .card img {
+  width: 100%;          /* ocupa toda a largura do card */
+  height: 200px;        /* altura fixa para todas */
+  object-fit: cover;    /* corta e centraliza sem distorcer */
+  border-bottom: 1px solid var(--border);
+}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:1000;background:rgba(255, 255, 255, 0.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+    .nav{height:64px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#ff7b7b);display:grid;place-items:center;color:#fff}
+    .menu{display:flex;gap:16px}
+    .menu a{color:var(--muted);padding:8px 10px;border-radius:8px}
+    .menu a:hover{color:var(--text);background:var(--card)}
+    .cta{background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:10px;font-weight:700;cursor:pointer}
+    .cta:hover{filter:brightness(1.05)}
+
+    /* Hero */
+    .hero{border-bottom:1px solid var(--border);background:
+      linear-gradient(180deg, rgba(239, 239, 239, 0.35), #e74c3c),
+      url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      }
+    .hero-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:28px 0}
+    .hero-card{background:linear-gradient(180deg,#ffffff,#bebebe);border:1px solid var(--border);border-radius:16px;padding:22px}
+    h1{font-size:32px;margin:0 0 8px}
+    .lead{color:var(--muted);margin:0 0 14px}
+    .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+    .benefit{background:#ffffff;border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}
+    .benefit .icon{width:26px;height:26px;border-radius:6px;background:#ffffff;display:grid;place-items:center;color:var(--accent2);font-weight:800}
+
+    .reserve-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+    label{font-size:13px;color:var(--muted)}
+    input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--ink);color:var(--text);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#000000}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}  
+    .actions{display:flex;gap:10px;margin-top:10px}
+    .btn{padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#ffffff;color:var(--text);cursor:pointer}
+    .btn.primary{background:var(--accent);color:#fff;border:none}
+    .btn.alt{background:#ffffff}
+    .notice{display:none;margin-top:10px;padding:10px;border-radius:10px;background:#ffffff;border:1px solid var(--border);font-size:13px}
+    .notice.success{color:var(--ok)}
+    .notice.warn{color:var(--warn)}
+    .notice.error{color:var(--err)}
+
+    /* Sections */
+    .section{padding:26px 0;border-top:1px solid var(--border)}
+    h2{font-size:24px;margin:0 0 8px}
+    .sub{color:var(--muted);margin-bottom:16px}
+
+    /* Fleet cards */
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+    .card .body{padding:14px}
+    .title{font-weight:800}
+    .meta{font-size:13px;color:var(--muted)}
+    .price{font-weight:800;color:var(--accent2)}
+    .tag{display:inline-block;font-size:12px;background:#ffffff;border:1px solid var(--border);color:var(--text);padding:6px 8px;border-radius:999px;margin-right:6px}
+
+    /* Branches */
+    .branch{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px}
+
+    /* Reviews */
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .review{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;}
+    .star{color:#ffcc00}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted)}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+    .list{display:grid;gap:8px}
+    .list a{color:var(--muted)}
+    .list a:hover{color:var(--text)}
+    footer {
+      background-color: #dbdbdb; /* fundo preto */
+      color: #000000;            /* texto branco */
+      padding: 20px;          /* espaçamento interno */
+      text-align: center;     /* centraliza o texto */
+    }
+    footer a {
+      color: #000000;            /* links também brancos */
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    footer a:hover {
+      color: #ffb703;         /* cor dourada ao passar o mouse */
+    }   
+
+    /* Responsive */
+    @media (max-width:920px){
+      .hero-inner{grid-template-columns:1fr}
+      .cards,.reviews,.footer-grid{grid-template-columns:1fr 1fr}
+      .grid-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .menu{display:none}
+      .cards,.reviews,.footer-grid{grid-template-columns:1fr}
+      .grid-2,.grid-3{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">CR</div>
+        <div>Car Rental</div>
+      </div>
+      <nav class="menu">
+        <a href="#home">Início</a>
+        <a href="#frota">Frota</a>
+        <a href="#reservas">Reservas</a>
+        <a href="#filiais">Filiais</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="cta" onclick="document.getElementById('reservar').scrollIntoView({behavior:'smooth'})">Reservar agora</button>
+    </div>
+  </header>
+
+  <!-- Hero focado em carros -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-card">
+        <h1>Aluguel de carros, sem complicação</h1>
+        <p class="lead">Escolha, reserve e retire. Frota nova, preços claros e assistência 24h.</p>
+        <div class="benefits">
+          <div class="benefit">
+            <div class="icon">🚘</div>
+            <div><strong>Frota atualizada</strong><br><span class="meta">Sedã, SUV, econômico e luxo</span></div>
+          </div>
+          <div class="benefit">
+            <div class="icon">🛡️</div>
+            <div><strong>Seguro básico incluso</strong><br><span class="meta">Cobertura essencial</span></div>
+          </div>
+          <div class="benefit">
+            <div class="icon">⏱️</div>
+            <div><strong>Retirada ágil</strong><br><span class="meta">Check-in simplificado</span></div>
+          </div>
+          <div class="benefit">
+            <div class="icon">💳</div>
+            <div><strong>Pix e cartão</strong><br><span class="meta">Sem taxas ocultas</span></div>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:12px">
+          <button class="btn primary" onclick="document.getElementById('reservar').scrollIntoView({behavior:'smooth'})">Fazer reserva</button>
+          <button class="btn" onclick="document.getElementById('frota').scrollIntoView({behavior:'smooth'})">Ver frota</button>
+        </div>
+      </div>
+
+      <!-- Reserva rápida inline -->
+      <div class="reserve-box" id="reservar">
+        <h3 style="margin:0 0 8px">Reserva rápida</h3>
+        <form id="form-reserva">
+          <div class="grid-2">
+            <div>
+              <label>Retirada</label>
+              <select name="retirada" required>
+                <option value="">Selecione</option>
+                <option>Curitiba - Centro</option>
+                <option>São Paulo - Moema</option>
+                <option>Rio de Janeiro - Copacabana</option>
+                <option>Florianópolis - Beira-mar</option>
+              </select>
+            </div>
+            <div>
+              <label>Devolução</label>
+              <select name="devolucao" required>
+                <option value="">Selecione</option>
+                <option>Curitiba - Centro</option>
+                <option>São Paulo - Moema</option>
+                <option>Rio de Janeiro - Copacabana</option>
+                <option>Florianópolis - Beira-mar</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:10px">
+            <div>
+              <label>Retirada - data</label>
+              <input type="date" name="dataRetirada" required>
+            </div>
+            <div>
+              <label>Devolução - data</label>
+              <input type="date" name="dataDevolucao" required>
+            </div>
+            <div>
+              <label>Horário</label>
+              <input type="time" name="hora" required>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px">
+            <div>
+              <label>Categoria</label>
+              <select name="categoria" required>
+                <option value="">Selecione</option>
+                <option value="economico">Econômico</option>
+                <option value="sedan">Sedã</option>
+                <option value="suv">SUV</option>
+                <option value="luxo">Luxo</option>
+                <option value="utilitario">Utilitário</option>
+              </select>
+            </div>
+            <div>
+              <label>Extras</label>
+              <select name="extras" multiple>
+                <option value="gps">GPS</option>
+                <option value="cadeirinha">Cadeirinha</option>
+                <option value="seguroPlus">Seguro adicional</option>
+                <option value="condutorExtra">Condutor extra</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn alt" type="button" onclick="limparReserva()">Limpar</button>
+            <button class="btn primary" type="submit">Confirmar reserva</button>
+          </div>
+          <div id="reserva-status" class="notice"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frota com foco nos carros -->
+  <section id="frota" class="section container">
+    <h2>Frota disponível</h2>
+    <p class="sub">Escolha pelo perfil de uso. Cada card exibe categoria, diária e recursos.</p>
+
+    <div class="filters">
+      <button class="btn" onclick="filtrar('todos')">Todos</button>
+      <button class="btn" onclick="filtrar('economico')">Econômicos</button>
+      <button class="btn" onclick="filtrar('sedan')">Sedãs</button>
+      <button class="btn" onclick="filtrar('suv')">SUVs</button>
+      <button class="btn" onclick="filtrar('luxo')">Luxo</button>
+      <button class="btn" onclick="filtrar('utilitario')">Utilitários</button>
+    </div>
+
+    <div class="cards" id="carros-grid"></div>
+  </section>
+
+  <!-- Minhas reservas (sessão atual) -->
+  <section id="reservas" class="section container">
+    <h2>Minhas reservas</h2>
+    <p class="sub">Gerencie as reservas desta sessão.</p>
+    <div id="reservas-list" class="cards"></div>
+  </section>
+
+  <!-- Filiais -->
+  <section id="filiais" class="section container">
+    <h2>Filiais</h2>
+    <p class="sub">Localizações estratégicas para retirada e devolução.</p>
+    <div class="cards">
+      <div class="branch">
+        <div class="title">Curitiba — Centro</div>
+        <div class="meta">Rua XV de Novembro, 500 • 07h–22h • (41) 3333-0000</div>
+        <div class="actions" style="margin-top:8px">
+          <button class="btn" onclick="focusFilial('Curitiba - Centro')">Usar esta filial</button>
+          <button class="btn alt" onclick="abrirMapa('Curitiba - Centro')">Mapa</button>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="title">São Paulo — Moema</div>
+        <div class="meta">Av. Ibirapuera, 2500 • 06h–23h • (11) 2222-0000</div>
+        <div class="actions" style="margin-top:8px">
+          <button class="btn" onclick="focusFilial('São Paulo - Moema')">Usar esta filial</button>
+          <button class="btn alt" onclick="abrirMapa('São Paulo - Moema')">Mapa</button>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="title">Rio de Janeiro — Copacabana</div>
+        <div class="meta">Av. Atlântica, 1200 • 08h–22h • (21) 1111-0000</div>
+        <div class="actions" style="margin-top:8px">
+          <button class="btn" onclick="focusFilial('Rio de Janeiro - Copacabana')">Usar esta filial</button>
+          <button class="btn alt" onclick="abrirMapa('Rio de Janeiro - Copacabana')">Mapa</button>
+        </div>
+      </div>
+    </div>
+    <div id="map" class="notice" style="display:block">Mapa interativo — integre Google Maps aqui</div>
+  </section>
+
+  <!-- Avaliações -->
+  <section id="avaliacoes" class="section container">
+    <h2>Avaliações</h2>
+    <p class="sub">A confiança de quem já alugou. Envie sua experiência.</p>
+
+    <form id="form-review" class="reserve-box" style="margin-bottom:16px">
+      <div class="grid-3">
+        <div>
+          <label>Nome</label>
+          <input type="text" name="nome" placeholder="Seu nome" required>
+        </div>
+        <div>
+          <label>Nota</label>
+          <select name="nota" required>
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+          </select>
+        </div>
+        <div>
+          <label>Filial</label>
+          <select name="filial">
+            <option>Curitiba - Centro</option>
+            <option>São Paulo - Moema</option>
+            <option>Rio de Janeiro - Copacabana</option>
+            <option>Florianópolis - Beira-mar</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label>Comentário</label>
+        <textarea name="comentario" rows="3" placeholder="Conte como foi sua experiência" required></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="submit">Enviar avaliação</button>
+      </div>
+      <div id="review-status" class="notice"></div>
+    </form>
+
+    <div class="reviews" id="reviews-grid"></div>
+    <div class="notice" style="display:block"><span id="media-nota"></span></div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="section container">
+    <h2>Contato</h2>
+    <p class="sub">Fale com nossa equipe.</p>
+    <div class="grid-2">
+      <form id="form-contato" class="reserve-box">
+        <div class="grid-2">
+          <div>
+            <label>Nome</label>
+            <input type="text" name="nome" required>
+          </div>
+          <div>
+            <label>E-mail</label>
+            <input type="email" name="email" required>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label>Mensagem</label>
+          <textarea name="mensagem" rows="4" required></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit">Enviar</button>
+        </div>
+        <div id="contato-status" class="notice"></div>
+      </form>
+
+      <div class="reserve-box">
+        <div class="title">Atendimento</div>
+        <div class="list" style="margin-top:8px">
+          <span><strong>WhatsApp:</strong> (41) 99999-0000</span>
+          <span><strong>Telefone:</strong> 0800 123 4567</span>
+          <span><strong>E-mail:</strong> contato@locadorarapida.com</span>
+          <span><strong>Horário:</strong> 07h às 22h (seg–dom)</span>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn">Abrir WhatsApp</button>
+          <button class="btn alt">Ligar agora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        © 2025 Locadora Rápida — Todos os direitos reservados
+        <div class="list" style="margin-top:8px">
+          <a href="#reservas">Reservas</a>
+          <a href="#filiais">Filiais</a>
+          <a href="#frota">Frota</a>
+          <a href="#avaliacoes">Avaliações</a>
+        </div>
+      </div>
+      <div>
+        <div class="title">Políticas</div>
+        <div class="list">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos de uso</a>
+          <a href="#">Seguro e cobertura</a>
+        </div>
+      </div>
+      <div>
+        <div class="title">Redes</div>
+        <div class="list">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    
+    // Dados da frota (foco em carros e atributos de locação)
+    const CARROS = [
+      { id:1, nome:"CitiGo 1.0", categoria:"economico", diaria:109, lugares:5, cambio:"Manual", ar:true, malas:"2", imagem:"https://autos.yahoo.com.tw//y/r/w1200/iw/MMT/car/f1b333360c53c49407aa4c307e335491_1200.jpg" },
+      { id:2, nome:"Urban Compact AT", categoria:"economico", diaria:119, lugares:5, cambio:"Automático", ar:true, malas:"2", imagem:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1200&auto=format&fit=crop" },
+      { id:3, nome:"Comfort Sedan", categoria:"sedan", diaria:169, lugares:5, cambio:"Automático", ar:true, malas:"3", imagem:"frontSidePilotNear-EXTERIOR-f29bab4f-f74b-4016-831a-48778c440f20.jpeg" },
+      { id:4, nome:"Executive Plus", categoria:"sedan", diaria:189, lugares:5, cambio:"Automático", ar:true, malas:"4", imagem:"https://www.h2.com.tr/B2ELResim/AracResim2El/9084/6d3cbdf712154eec9b3d578df071c1c21411202211150034408_0_Buyuk.jpg" },
+      { id:5, nome:"Trail SUV", categoria:"suv", diaria:229, lugares:5, cambio:"Automático", ar:true, malas:"4", imagem:"https://media.autoexpress.co.uk/image/private/s--_RtxiwaD--/f_auto,t_content-image-full-desktop@1/v1582104863/autoexpress/2018/02/1nissanx-trail.jpg" },
+      { id:6, nome:"Family SUV XL", categoria:"suv", diaria:249, lugares:7, cambio:"Automático", ar:true, malas:"5", imagem:"https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1200&auto=format&fit=crop" },
+      { id:7, nome:"Lux GT Coupé", categoria:"luxo", diaria:399, lugares:4, cambio:"Automático", ar:true, malas:"2", imagem:"https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?q=80&w=1200&auto=format&fit=crop" },
+      { id:8, nome:"Prestige S", categoria:"luxo", diaria:449, lugares:4, cambio:"Automático", ar:true, malas:"2", imagem:"2015_audi_q7_030462-1-38566.webp" },
+      { id:9, nome:"Cargo Van", categoria:"utilitario", diaria:259, lugares:2, cambio:"Manual", ar:false, malas:"—", imagem:"https://images.dealer.com/ddc/vehicles/2025/Ford/Transit-150%20Cargo/Van/color/Abyss%20Gray%20Metallic-ME-81,80,78-640-en_US.jpg" },
+    ];
+
+    const gridCarros = document.getElementById('carros-grid');
+    function labelCat(cat){ return {economico:'Econômico',sedan:'Sedã',suv:'SUV',luxo:'Luxo',utilitario:'Utilitário'}[cat] || cat }
+    function renderCarros(lista){
+      gridCarros.innerHTML = lista.map(c => `
+        <div class="card">
+          <img src="${c.imagem}" alt="${c.nome}">
+          <div class="body">
+            <div class="title">${c.nome}</div>
+            <div class="meta">Categoria: ${labelCat(c.categoria)} • ${c.lugares} lugares • ${c.cambio} • ${c.ar?'Ar-condicionado':'Sem ar'} • Malas: ${c.malas}</div>
+            <div class="actions" style="margin-top:10px;justify-content:space-between">
+              <span class="price">R$ ${c.diaria}/dia</span>
+              <button class="btn primary" onclick="preSelecionarCategoria('${c.categoria}')">Reservar</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    function filtrar(cat){ renderCarros(cat==='todos' ? CARROS : CARROS.filter(c=>c.categoria===cat)) }
+    function preSelecionarCategoria(cat){
+      document.querySelector('select[name="categoria"]').value = cat;
+      document.getElementById('reservar').scrollIntoView({behavior:'smooth'});
+    }
+    renderCarros(CARROS);
+
+    // Filiais
+    function focusFilial(nome){
+      const selR = document.querySelector('select[name="retirada"]');
+      const selD = document.querySelector('select[name="devolucao"]');
+      selR.value = nome; selD.value = nome;
+      document.getElementById('reservar').scrollIntoView({behavior:'smooth'});
+    }
+    function abrirMapa(nome){
+      const map = document.getElementById('map');
+      map.style.display='block';
+      map.textContent = `Mapa — ${nome}. (Integre Google Maps API aqui)`;
+    }
+
+    // Reservas
+    const formReserva = document.getElementById('form-reserva');
+    const statusReserva = document.getElementById('reserva-status');
+    formReserva.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(formReserva).entries());
+      if(!data.retirada || !data.devolucao || !data.dataRetirada || !data.dataDevolucao || !data.hora || !data.categoria){
+        return showStatus(statusReserva,'Preencha todos os campos obrigatórios.','error');
+      }
+      const d1 = new Date(data.dataRetirada);
+      const d2 = new Date(data.dataDevolucao);
+      if (d2 <= d1) return showStatus(statusReserva,'A devolução deve ser após a retirada.','warn');
+
+      const dias = Math.ceil((d2 - d1)/(24*3600*1000));
+      const carroBase = CARROS.find(c=>c.categoria===data.categoria) || CARROS[0];
+      const extrasSelecionados = (data.extras || '').split(',').filter(Boolean);
+      const valorExtrasDia = extrasSelecionados.reduce((acc,ex)=>acc+({gps:10,cadeirinha:8,seguroPlus:25,condutorExtra:15}[ex]||0),0);
+      const total = (carroBase.diaria * dias) + (valorExtrasDia * dias);
+      const reserva = {
+        id:'R'+Math.random().toString(36).slice(2,8).toUpperCase(),
+        retirada:data.retirada, devolucao:data.devolucao,
+        dataRetirada:data.dataRetirada, dataDevolucao:data.dataDevolucao,
+        hora:data.hora, categoria:labelCat(data.categoria),
+        extras:extrasSelecionados, dias, diaria:carroBase.diaria, total
+      };
+      const reservas = JSON.parse(localStorage.getItem('reservas')||'[]');
+      reservas.push(reserva);
+      localStorage.setItem('reservas', JSON.stringify(reservas));
+      renderReservas();
+      showStatus(statusReserva, `Reserva confirmada! Código ${reserva.id} • Total: R$ ${total.toFixed(2)} (${dias} dia${dias>1?'s':''})`, 'success');
+      formReserva.reset();
+    });
+    function limparReserva(){
+      formReserva.reset();
+      showStatus(statusReserva,'Formulário limpo.','warn');
+    }
+    function showStatus(el,msg,type='success'){
+      el.style.display='block';
+      el.className='notice '+(type==='success'?'success':type==='warn'?'warn':'error');
+      el.textContent=msg;
+      setTimeout(()=>{ el.style.display='none'; }, 5000);
+    }
+
+    // Lista de reservas
+    function renderReservas(){
+      const list = document.getElementById('reservas-list');
+      const reservas = JSON.parse(localStorage.getItem('reservas')||'[]');
+      if(!reservas.length){
+        list.innerHTML = `<div class="card"><div class="body"><div class="meta">Nenhuma reserva ainda.</div></div></div>`;
+        return;
+      }
+      list.innerHTML = reservas.map(r=>`
+        <div class="card">
+          <div class="body">
+            <div class="title">${r.categoria} • ${r.retirada} → ${r.devolucao}</div>
+            <div class="meta">
+              ${formatDate(r.dataRetirada)} ${r.hora} — ${formatDate(r.dataDevolucao)} • ${r.dias} dia${r.dias>1?'s':''}<br>
+              Extras: ${r.extras.length ? r.extras.join(', ') : 'Nenhum'}
+            </div>
+            <div class="actions" style="margin-top:10px;justify-content:space-between">
+              <span class="price">R$ ${r.total.toFixed(2)}</span>
+              <button class="btn alt" onclick="cancelarReserva('${r.id}')">Cancelar</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    function cancelarReserva(id){
+      const reservas = JSON.parse(localStorage.getItem('reservas')||'[]').filter(r=>r.id!==id);
+      localStorage.setItem('reservas', JSON.stringify(reservas));
+      renderReservas();
+      showStatus(statusReserva, `Reserva ${id} cancelada.`, 'warn');
+    }
+    function formatDate(d){
+      const date = new Date(d+'T00:00:00');
+      return date.toLocaleDateString('pt-BR', { timeZone:'America/Sao_Paulo' });
+    }
+    renderReservas();
+
+    // Avaliações
+    const reviewsGrid = document.getElementById('reviews-grid');
+    const formReview = document.getElementById('form-review');
+    const statusReview = document.getElementById('review-status');
+    const defaultReviews = [
+      { nome:'João M.', nota:5, filial:'Curitiba - Centro', comentario:'Retirada rápida e carro impecável.' },
+      { nome:'Larissa P.', nota:4, filial:'São Paulo - Moema', comentario:'Preço justo; sugestão: agilizar devolução.' },
+      { nome:'Carlos T.', nota:5, filial:'Rio de Janeiro - Copacabana', comentario:'Processo simples, recomendo.' },
+    ];
+    function getReviews(){
+      const r = JSON.parse(localStorage.getItem('reviews')||'null');
+      return r && r.length ? r : defaultReviews;
+    }
+    function renderReviews(){
+      const rs = getReviews();
+      reviewsGrid.innerHTML = rs.map(rv=>`
+        <div class="review">
+          <div class="title">${rv.nome} • ${'★'.repeat(rv.nota)}${'☆'.repeat(5-rv.nota)}</div>
+          <div class="meta">${rv.filial}</div>
+          <p style="margin-top:8px">${rv.comentario}</p>
+        </div>
+      `).join('');
+      const media = (rs.reduce((a,b)=>a+b.nota,0)/rs.length).toFixed(2);
+      document.getElementById('media-nota').innerHTML = `<strong>Média:</strong> ${media} / 5 <span class="star">★</span>`;
+    }
+    formReview.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(formReview).entries());
+      const review = { nome:data.nome, nota:Number(data.nota), filial:data.filial, comentario:data.comentario };
+      const rs = getReviews();
+      rs.unshift(review);
+      localStorage.setItem('reviews', JSON.stringify(rs));
+      renderReviews();
+      showStatus(statusReview,'Avaliação enviada. Obrigado!','success');
+      formReview.reset();
+    });
+    renderReviews();
+
+    // Contato
+    document.getElementById('form-contato').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const status = document.getElementById('contato-status');
+      showStatus(status,'Mensagem enviada. Em breve entraremos em contato.','success');
+      e.target.reset();
+    });
+    // muito pika meu site
+  </script>
+</body>
+</html>
